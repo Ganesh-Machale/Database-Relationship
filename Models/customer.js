@@ -13,18 +13,25 @@ const mongoose = require("mongoose");
     item: String,
     price: Number,
    });
-
+  
 
       const Order = mongoose.model("Order",OrderSchema);
 
-   const addOrders = async() =>{
-        let res = await Order.insertMany([
-            {item:"Choclate",price:10},
-            {item:"Lado",price:15},
-            {item:"Samosa",price:20}
-         ]);
-          console.log(res);
-   };
+   // const addOrders = async() =>{
+   //      let res = await Order.insertMany([
+   //          {item:"Choclate",price:10},
+   //          {item:"Lado",price:15},
+   //          {item:"Samosa",price:20}
+   //       ]);
+   //        console.log(res);
+   // };
 
 
-   addOrders();
+   // addOrders();
+
+
+   deleteOrders = async()=>{
+    let res = await Order.deleteMany({});
+    console.log(res);
+   }
+deleteOrders();
